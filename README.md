@@ -31,7 +31,8 @@ so no CORS setup is needed. Port 5174 lets it run next to the panel (5173).
 | --- | --- | --- |
 | `/login` | Log in with SAP ID (da_code) + password; 409 "logged in on another device" sheet | `POST /app/auth/login` |
 | `/change-password` | Forced after login when `must_reset` is true; also from Menu | `POST /app/auth/change-password` |
-| `/` | Today: greeting, Dhaka clock, your details | `GET /app/auth/me` |
+| `/` | Today: search bar, greeting, Dhaka clock, your details | `GET /app/auth/me` |
+| `/search` | Customer search; each result shows up to 3 action buttons by priority (Deliver, Collect cash, Collect due, Add visit, Set/Update location) | `GET /app/customers/search` |
 | `/menu` | Profile card, feature list (most "Soon"), log out sheet | `POST /app/auth/logout` |
 | `/profile` | DA profile | `GET /app/auth/me` |
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { DetailRows } from "@/components/common/detail-rows"
 import { QueryError } from "@/components/common/query-error"
 import { useMe } from "@/features/auth/hooks"
+import { SearchBarLink } from "@/features/customers/components/search-bar-link"
 import { depotLabel, roleLabel, shortName } from "@/features/auth/display"
 import { formatDhakaDate, formatDhakaTime, greeting } from "@/lib/dhaka-time"
 
@@ -24,8 +25,10 @@ export function TodayPage() {
   const name = shortName(user?.da_name)
 
   return (
-    <div className="flex flex-1 flex-col px-5 pt-8 pb-6">
-      <h1 className="text-2xl font-semibold">
+    <div className="flex flex-1 flex-col px-5 pt-4 pb-6">
+      <SearchBarLink />
+
+      <h1 className="mt-6 text-2xl font-semibold">
         {greeting(now)}
         {name && `, ${name}`}
       </h1>

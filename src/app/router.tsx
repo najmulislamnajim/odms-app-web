@@ -4,6 +4,7 @@ import { AppLayout } from "@/components/layout/app-layout"
 import { GuestOnly, RequireAuth } from "@/features/auth/components/route-guards"
 import { ChangePasswordPage } from "@/features/auth/pages/change-password-page"
 import { LoginPage } from "@/features/auth/pages/login-page"
+import { SearchPage } from "@/features/customers/pages/search-page"
 import { TodayPage } from "@/features/home/pages/today-page"
 import { MenuPage } from "@/features/menu/pages/menu-page"
 import { ComingSoonPage } from "@/features/placeholder/pages/coming-soon-page"
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       // screen right after log in when must_reset is true.
       { path: "/change-password", element: <ChangePasswordPage /> },
       { path: "/profile", element: <ProfilePage /> },
+      { path: "/search", element: <SearchPage /> },
       {
         element: <AppLayout />,
         children: [
