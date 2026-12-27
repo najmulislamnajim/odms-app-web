@@ -26,12 +26,30 @@ export function formatDhakaDate(date = new Date()) {
   }).format(date)
 }
 
-/** e.g. "08:42" (24-hour). */
+const timeFormat = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: true,
+  timeZone: TIME_ZONE,
+})
+
+const TIME_PARTS = new Set(["hour", "minute", "second", "literal"])
+
+/** e.g. { time: "8:42:05", period: "AM" }, so a screen can show AM/PM smaller than the time. */
+export function dhakaTimeParts(date = new Date()) {
+  const parts = timeFormat.formatToParts(date)
+  const time = parts
+    .filter((part) => TIME_PARTS.has(part.type))
+    .map((part) => part.value)
+    .join("")
+    .trim()
+  const period = (parts.find((part) => part.type === "dayPeriod")?.value ?? "").toUpperCase()
+  return { time, period }
+}
+
+/** e.g. "8:42:05 AM" (12-hour). */
 export function formatDhakaTime(date = new Date()) {
-  return new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZone: TIME_ZONE,
-  }).format(date)
+  const { time, period } = dhakaTimeParts(date)
+  return `${time} ${period}`
 }

@@ -1,14 +1,13 @@
 import { Loader2, Search, SearchX, X } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router"
-import { toast } from "sonner"
 
 import { QueryError } from "@/components/common/query-error"
 import { MobileShell } from "@/components/layout/mobile-shell"
 import { useDebouncedValue } from "@/lib/use-debounced-value"
 import { useRecentSearchStore } from "@/stores/recent-search-store"
 
-import type { CustomerAction } from "../actions"
+import { showActionComingSoon, type CustomerAction } from "../actions"
 import { CustomerResult } from "../components/customer-result"
 import { MIN_SEARCH_LENGTH, useCustomerSearch } from "../hooks"
 import type { CustomerSearchResult } from "../types"
@@ -28,8 +27,7 @@ export function SearchPage() {
 
   const onAction = (action: CustomerAction, customer: CustomerSearchResult) => {
     addRecent(query)
-    // The screens behind these buttons come with their APIs.
-    toast.info(`${action.label}: ${customer.shop_name}`, { description: "This screen is coming next." })
+    showActionComingSoon(action, customer.shop_name)
   }
 
   return (

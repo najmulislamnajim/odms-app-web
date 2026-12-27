@@ -4,6 +4,7 @@ import { AppLayout } from "@/components/layout/app-layout"
 import { GuestOnly, RequireAuth } from "@/features/auth/components/route-guards"
 import { ChangePasswordPage } from "@/features/auth/pages/change-password-page"
 import { LoginPage } from "@/features/auth/pages/login-page"
+import { CustomersPage } from "@/features/customers/pages/customers-page"
 import { SearchPage } from "@/features/customers/pages/search-page"
 import { TodayPage } from "@/features/home/pages/today-page"
 import { MenuPage } from "@/features/menu/pages/menu-page"
@@ -28,7 +29,9 @@ export const router = createBrowserRouter([
         children: [
           { path: "/", element: <TodayPage /> },
           { path: "/invoices", element: <ComingSoonPage title="Invoices" /> },
-          { path: "/route", element: <ComingSoonPage title="Route" /> },
+          { path: "/customers", element: <CustomersPage /> },
+          // The middle tab was "Route" before it became the customer list.
+          { path: "/route", element: <Navigate to="/customers" replace /> },
           { path: "/overdue", element: <ComingSoonPage title="Overdue" /> },
           { path: "/menu", element: <MenuPage /> },
         ],

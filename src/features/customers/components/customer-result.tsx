@@ -2,14 +2,14 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import { ACTION_STYLES, getCustomerActions, type CustomerAction } from "../actions"
-import type { CustomerSearchResult } from "../types"
+import type { CustomerSummary } from "../types"
 
-interface CustomerResultProps {
-  customer: CustomerSearchResult
-  onAction: (action: CustomerAction, customer: CustomerSearchResult) => void
+interface CustomerResultProps<T extends CustomerSummary> {
+  customer: T
+  onAction: (action: CustomerAction, customer: T) => void
 }
 
-/** Small status label shown next to the shop name. */
+/** Small status label shown under the shop name. */
 function Flag({ children, tone }: { children: React.ReactNode; tone: "red" | "grey" }) {
   return (
     <span
@@ -23,12 +23,15 @@ function Flag({ children, tone }: { children: React.ReactNode; tone: "red" | "gr
   )
 }
 
-/** One customer in the search list, with up to three action buttons. */
-export function CustomerResult({ customer, onAction }: CustomerResultProps) {
+/**
+ * One customer with its status labels and up to three action buttons.
+ * Used by the search results and the customer list.
+ */
+export function CustomerResult<T extends CustomerSummary>({ customer, onAction }: CustomerResultProps<T>) {
   const actions = getCustomerActions(customer)
   const details = [customer.customer_id, customer.route_code, customer.mobile_no].filter(Boolean)
   const hasFlags =
-    customer.is_delivery_pending || customer.is_collection_pending || customer.has_due || !customer.has_location
+    customer.has_pending_delivery || customer.has_pending_collection || customer.has_overdue || !customer.has_location
 
   return (
     <li className="py-4">
@@ -39,9 +42,9 @@ export function CustomerResult({ customer, onAction }: CustomerResultProps) {
       )}
       {hasFlags && (
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {customer.is_delivery_pending && <Flag tone="red">Delivery pending</Flag>}
-          {customer.is_collection_pending && <Flag tone="red">Cash pending</Flag>}
-          {customer.has_due && <Flag tone="red">Due</Flag>}
+          {customer.has_pending_delivery && <Flag tone="red">Delivery pending</Flag>}
+          {customer.has_pending_collection && <Flag tone="red">Cash pending</Flag>}
+          {customer.has_overdue && <Flag tone="red">Overdue</Flag>}
           {!customer.has_location && <Flag tone="grey">No location</Flag>}
         </div>
       )}

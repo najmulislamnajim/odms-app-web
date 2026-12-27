@@ -5,13 +5,13 @@ import { QueryError } from "@/components/common/query-error"
 import { useMe } from "@/features/auth/hooks"
 import { SearchBarLink } from "@/features/customers/components/search-bar-link"
 import { depotLabel, roleLabel, shortName } from "@/features/auth/display"
-import { formatDhakaDate, formatDhakaTime, greeting } from "@/lib/dhaka-time"
+import { dhakaTimeParts, formatDhakaDate, greeting } from "@/lib/dhaka-time"
 
-/** Re-renders every 30 seconds so the clock stays right. */
+/** Re-renders every second so the clock's seconds tick. */
 function useNow() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 30_000)
+    const id = setInterval(() => setNow(new Date()), 1_000)
     return () => clearInterval(id)
   }, [])
   return now
@@ -23,6 +23,7 @@ export function TodayPage() {
   const me = useMe()
   const user = me.data
   const name = shortName(user?.da_name)
+  const clock = dhakaTimeParts(now)
 
   return (
     <div className="flex flex-1 flex-col px-5 pt-4 pb-6">
@@ -35,8 +36,10 @@ export function TodayPage() {
       <p className="mt-1 text-sm text-muted-foreground">{formatDhakaDate(now)}</p>
 
       <div className="mt-5 rounded-xl border px-5 py-6 text-center">
-        <p className="text-5xl font-semibold tracking-tight tabular-nums">{formatDhakaTime(now)}</p>
-        <p className="mt-2 text-sm text-muted-foreground">Bangladesh time</p>
+        <p className="text-5xl font-semibold tracking-tight tabular-nums">
+          {clock.time}
+          <span className="ml-2 text-2xl font-medium text-muted-foreground">{clock.period}</span>
+        </p>
       </div>
 
       <h2 className="mt-7 text-lg font-semibold">Your details</h2>

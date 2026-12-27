@@ -1,6 +1,7 @@
 import { Banknote, CalendarPlus, HandCoins, MapPin, Truck, type LucideIcon } from "lucide-react"
+import { toast } from "sonner"
 
-import type { CustomerSearchResult } from "./types"
+import type { CustomerFlags } from "./types"
 
 export type CustomerActionKey = "deliver" | "collect_cash" | "collect_due" | "add_visit" | "location"
 
@@ -37,7 +38,7 @@ export const ACTION_STYLES: Record<CustomerActionKey, { solid: string; soft: str
   },
 }
 
-/** How many buttons a search result shows. */
+/** How many buttons a customer card shows. */
 export const MAX_ACTIONS = 3
 
 /**
@@ -45,13 +46,13 @@ export const MAX_ACTIONS = 3
  * 1 Deliver, 2 Collect cash, 3 Collect due (each only when its flag is on),
  * 4 Add visit, 5 Set/Update location (always possible).
  */
-export function getCustomerActions(customer: CustomerSearchResult): CustomerAction[] {
+export function getCustomerActions(customer: CustomerFlags): CustomerAction[] {
   const actions: CustomerAction[] = []
-  if (customer.is_delivery_pending) actions.push({ key: "deliver", label: "Deliver", icon: Truck })
-  if (customer.is_collection_pending) {
+  if (customer.has_pending_delivery) actions.push({ key: "deliver", label: "Deliver", icon: Truck })
+  if (customer.has_pending_collection) {
     actions.push({ key: "collect_cash", label: "Collect cash", icon: Banknote })
   }
-  if (customer.has_due) actions.push({ key: "collect_due", label: "Collect due", icon: HandCoins })
+  if (customer.has_overdue) actions.push({ key: "collect_due", label: "Collect due", icon: HandCoins })
   actions.push({ key: "add_visit", label: "Add visit", icon: CalendarPlus })
   actions.push({
     key: "location",
@@ -59,4 +60,9 @@ export function getCustomerActions(customer: CustomerSearchResult): CustomerActi
     icon: MapPin,
   })
   return actions.slice(0, MAX_ACTIONS)
+}
+
+/** The screens behind the buttons come with their APIs; until then a button only says so. */
+export function showActionComingSoon(action: CustomerAction, shopName: string) {
+  toast.info(`${action.label}: ${shopName}`, { description: "This screen is coming next." })
 }

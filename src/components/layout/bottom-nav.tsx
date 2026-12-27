@@ -1,12 +1,12 @@
-import { CircleUserRound, Clock, FileText, Route, Search } from "lucide-react"
+import { CircleUserRound, Clock, FileText, House, Store } from "lucide-react"
 import { NavLink } from "react-router"
 
 import { cn } from "@/lib/utils"
 
 const tabs = [
-  { to: "/", label: "Today", icon: Search, end: true },
+  { to: "/", label: "Today", icon: House, end: true },
   { to: "/invoices", label: "Invoices", icon: FileText },
-  { to: "/route", label: "Route", icon: Route },
+  { to: "/customers", label: "Customers", icon: Store },
   { to: "/overdue", label: "Overdue", icon: Clock },
   { to: "/menu", label: "Menu", icon: CircleUserRound },
 ]

@@ -1,7 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios"
 
 import { useAuthStore } from "@/stores/auth-store"
-import type { ApiResponse } from "@/types/api"
+import type { ApiResponse, Page } from "@/types/api"
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1"
 
@@ -82,6 +82,17 @@ export function unwrap<T>(body: unknown): T {
     throw new UnexpectedResponseError()
   }
   return envelope.data
+}
+
+/** Like `unwrap`, for list endpoints: the rows plus the `pagination` sent next to them. */
+export function unwrapPage<T>(body: unknown): Page<T> {
+  const items = unwrap<T[]>(body)
+  const pagination = (body as ApiResponse<T[]>).pagination
+  if (!Array.isArray(items) || !pagination) {
+    console.error("Unexpected API response:", body)
+    throw new UnexpectedResponseError()
+  }
+  return { items, pagination }
 }
 
 /**
